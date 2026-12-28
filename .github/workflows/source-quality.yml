@@ -14,13 +14,13 @@ permissions:
 
 jobs:
   source-quality:
-    uses: codeandsolder/ci-workflows/.github/workflows/source-quality.yml@d3872e46575a069b5296e9992ccff5b8fe03ee8c # main
+    uses: codeandsolder/ci-workflows/.github/workflows/source-quality.yml@c55b0e26a3295458bac7f8c5ba6a8e2a4a6fe091 # main
 
   merge-gate:
     name: WF830 OpenWrt source merge gate
     needs: [source-quality]
     if: ${{ always() }}
-    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@d3872e46575a069b5296e9992ccff5b8fe03ee8c # main
+    uses: codeandsolder/ci-workflows/.github/workflows/merge-gate.yml@c55b0e26a3295458bac7f8c5ba6a8e2a4a6fe091 # main
     with:
       needs-json: ${{ toJSON(needs) }}
       expected-results: |
